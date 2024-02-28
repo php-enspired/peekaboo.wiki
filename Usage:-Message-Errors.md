@@ -31,7 +31,7 @@ error cases
   This error is thrown when formatting a message fails.
   It provides you with debugging info, including the locale, format string, context, and the error code and message from the `intl` extension (if one exists).
   ```
-  error formatting message: (1) Unknown error
+  error formatting message: (31) U_INPUT_TOO_LONG_ERROR
     locale: en_US
     format: darkness is upon me, and {tm} night must fall
     context: {"tm":"soon"}
