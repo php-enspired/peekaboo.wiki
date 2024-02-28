@@ -37,7 +37,9 @@ static methods
   ```
   public static message( ResourceBundle $messages, string $key, array $context, string $locale = null ) : ? string
   ```
-  Looks up and formats the message identified by key, using the given locale and context.
+  Looks up and formats the message identified by key, using the given locale and context, from the given bundle of messages.
+
+  This method is the same as `::message()`, but does not look in the message registry; it only uses the given bundle.
   - **parameters**:
     - ResourceBundle `$messages`: The messages bundle to look up format from
     - string `$key`: Message identifier. This is a dot-delimited path for the message format to look up.
