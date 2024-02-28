@@ -15,7 +15,7 @@ static methods
 
 instance methods
 ----------------
-- ### MakesMessages:makeMessage()
+- ### MakesMessages::makeMessage()
   ```
   public message( string $key, array $context = [] ) : string
   ```
