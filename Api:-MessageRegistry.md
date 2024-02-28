@@ -21,6 +21,7 @@ static methods
     - string `$key`: Message identifier. This is a dot-delimited path for the message format to look up.
     - array `$context`: Formatting context, in key:value format. Non-scalar values will be encoded if possible.
     - ? string `$locale`: Target message locale
+    - string `$group`: The bundle group name to look up the message format in
   - **Throws** `MessageException` MessageError::FormatFailed: On failure
   - **Returns** `string` | `null`: Formatted message on success; or null if message format is not found
 
