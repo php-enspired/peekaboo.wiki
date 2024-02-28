@@ -9,6 +9,11 @@ _* Peekaboo will use the_ Exceptable _library if it is installed, but does not d
 
 This means you can `catch` MessageExceptions, and compare them to the MessageError case(s) you're interested in:
 ```php
+use at\peekaboo\ {
+  MessageError,
+  MessageException
+};
+
 try {
   $message = $hasMessages->makeMessage($key, $context);
 } catch (MessageException $e) {
