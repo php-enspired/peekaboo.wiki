@@ -12,18 +12,9 @@ static properties
 
 static methods
 --------------
-- ### MessageRegistry::localize()
-  ```
-  public static localize( string $locale, ResourceBundle $messages ) : void
-  ```
-  Sets up a resource bundle for a given locale.
-  - **parameters**:
-    - string `$locale`: Preferred locale for these messages
-    - ResourceBundle `$messages`: Message format patterns
-
 - ### MessageRegistry::message()
   ```
-  public static message( string $key, array $context, string $locale = null ) : ? string
+  public static message( string $key, array $context, string $locale = null, string $group = "" ) : ? string
   ```
   Looks up and formats the message identified by key, using the given locale and context.
   - **parameters**:
@@ -47,3 +38,21 @@ static methods
     - ? string `$locale`: Target message locale
   - **Throws** `MessageException` MessageError::FormatFailed: On failure
   - **Returns** `string` | `null`: Formatted message on success; or null if message format is not found
+
+- ### MessageRegistry::register()
+  ```
+  public static register( ResourceBundle $messages, string $group = "" ) : void
+  ```
+  Adds a resource bundle to the registry.
+  - **parameters**:
+    - ResourceBundle `$messages`: Message format patterns
+    - string `$group`: The group name to register the bundle to. if omitted, uses the default group.
+
+- ### MessageRegistry::unregister()
+  ```
+  public static register( ResourceBundle $messages, string $group = "" ) : void
+  ```
+  Removes a resource bundle from the registry.
+  - **parameters**:
+    - ResourceBundle `$messages`: Message format patterns
+    - string `$group`: The group name to unregister the bundle from. if omitted, uses the default group.
