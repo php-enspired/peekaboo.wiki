@@ -1,0 +1,72 @@
+Making Messages Available
+=========================
+
+setting up the registry
+-----------------------
+
+The `MessageRegistry` is a centralized collection of resource bundles to be made available to your application.
+During your startup phase, you should set the default locale and register any bundles that are needed.
+```php
+use at\peekaboo\MessageRegistry;
+
+MessageRegistry::$defaultLocale = "en_US";
+
+// @see https://php.net/ResourceBundle.__construct
+$messages = new ResourceBundle($locale, $bundle);
+MessageRegistry::register($messages);
+```
+
+Messages can be grouped in the registry, for example, to allow the usage of specific bundles when looking up message formats.
+This can make lookups more efficient, and prevent key collisions (e.g., between different modules).
+The use of group names is especially recommended for libraries, plugins, etc. intended for use in other projects.
+```php
+$specialMessages = new ResourceBundle($locale, $specializedBundle);
+MessageRegistry::register($specialMessages, "special");
+```
+
+adding messages to classes
+--------------------------
+
+While the MessageRegistry can be used ad-hoc, the recommended approach is to make your classes implement `HasMessages`.
+This allows messages to be more clearly defined and streamlines usage.
+```php
+use at\peekaboo\ {
+  HasMessages,
+  MakesMessages
+};
+
+class Foo implements HasMessages {
+  use MakesMessages;
+
+  public const HELLO_WORLD = "hello-world";
+  public const GOODBYE_SWEET_PRINCE = "goodbye.sweet-prince";
+}
+
+echo (new Foo())->makeMessage(Foo::HELLO_WORLD);
+// looks up format from the registry and presumably outputs something like "hello, world!"
+```
+The use of consts is not required, but can clarify intent, help with static analysis, and reduce the chance of typos.
+
+adding default messages
+-----------------------
+
+`HasMessages` classes can provide their own "fallback" messages, for use when a matching message format is not found in the registry.
+These are defined as a class const `MESSAGES`, which is expected to be an array of message formats structured like a ResourceBundle.
+```php
+class Bar implements HasMessages {
+  use MakesMessages;
+
+  public const MESSAGE_MY_OWN_MESSAGE = "my-own.message";
+  public const MESSAGES = [
+    "my-own" => [
+      "message" => "well, hello there"
+    ]
+  ];
+}
+
+echo (new Bar())->makeMessage(Bar::MY_OWN_MESSAGE);
+// assuming `my-own.message` is not found in any registered bundle, outputs "well, hello there"
+```
+
+Usage Without the `intl` Extension
+==================================
