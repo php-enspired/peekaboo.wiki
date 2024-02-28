@@ -68,5 +68,25 @@ echo (new Bar())->makeMessage(Bar::MY_OWN_MESSAGE);
 // assuming `my-own.message` is not found in any registered bundle, outputs "well, hello there"
 ```
 
+adding context
+--------------
+
+Of course, one of the biggest benefits of using ICU message formatting is the ability to add context to your messages. 
+If you have the `intl` extension enabled, your messages can include `{tokens}` for simple interpolation, formatting instructions, or complex expressions.
+```php
+class Baz implements HasMessages {
+  use MakesMessages;
+
+  public const WELCOME = "welcome";
+  public const MESSAGES = [
+    "welcome" => "welcome to the {place}, we've got fun and games"
+  ];
+}
+
+echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"]);
+// outputs "welcome to the jungle, we've got fun and games"
+```
+@see [ICU documentation](https://unicode-org.github.io/icu/userguide/format_parse/messages/) for more details and how to build more complex formats.
+
 Usage Without the `intl` Extension
 ==================================
