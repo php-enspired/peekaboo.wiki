@@ -26,7 +26,6 @@ docs
   - [`MakesMessages`](https://github.com/php-enspired/peekaboo/wiki/Api:-MakesMessages)
   - [`MessageRegistry`](https://github.com/php-enspired/peekaboo/wiki/Api:-MessageRegistry)
 - [Basic Usage](https://github.com/php-enspired/peekaboo/wiki/Usage:-Basics)
-- [Localization and Message Formatting](https://github.com/php-enspired/peekaboo/wiki/Usage:-ICU)
 - [Message Errors](https://github.com/php-enspired/peekaboo/wiki/Usage:-Message-Errors)
 
 tests
