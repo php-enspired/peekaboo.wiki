@@ -9,7 +9,7 @@ static methods
   public static messageBundle() : ResourceBundle
   ```
   Gets a default/fallback ICU Resource Bundle for the class.
-  This will build a [`MessageBundle`]() from the `MESSAGES` class const, if defined.
+  This will build a Bundle from the `MESSAGES` class const, if defined.
   - **Throws** `MessageException` MessageError::BadMessages: If `MESSAGES` is defined, but is not an array of message formats.
   - **Returns** `ResourceBundle` on success.
 
