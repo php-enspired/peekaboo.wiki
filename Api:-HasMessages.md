@@ -4,7 +4,7 @@ An interface for objects that use/provide ICU messages.
 
 instance methods
 ----------------
-- ### HasMessages::message()
+- ### HasMessages::makeMessage()
   ```
   public message( string $key, array $context = [] ) : string
   ```
