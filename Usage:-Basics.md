@@ -88,6 +88,19 @@ echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"]);
 ```
 @see [ICU documentation](https://unicode-org.github.io/icu/userguide/format_parse/messages/) for more details and how to build more complex formats.
 
+specifying locale and narrowing format lookups
+----------------------------------------------
+
+If you want to format a particular message using a local other than the registry's default locale, you can pass it along as the third argument to `makeMessage()`:
+```php
+echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"], "pt_PT");
+```
+
+The fourth argument is the bundle group to restrict lookup to - e.g., if you've registered a particular bundle with a name and want to use those formats specifically. Peekaboo will still fall back on the default group if the message is not found.
+```php
+echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"], "pt_PT", "special");
+```
+
 Usage Without the `intl` Extension
 ==================================
 
