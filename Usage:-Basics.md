@@ -16,7 +16,7 @@ $messages = new ResourceBundle($locale, $bundle);
 MessageRegistry::register($messages);
 ```
 
-Messages can be grouped in the registry, for example, to allow the usage of specific bundles for specific messages.
+Messages can be organized in groups, for example, to allow the usage of specific bundles for specific messages.
 This can make lookups more efficient (i.e., because you're no longer searching all bundles), and prevent key collisions (e.g., between different modules).
 The use of group names is especially recommended for libraries, plugins, etc. intended for use in other projects.
 ```php
