@@ -1,7 +1,7 @@
 Handling Errors
 ---------------
 
-Peekaboo uses an enum of Error conditions, provided by `at\peekaboo\MessageError`.
+For error handling, peekaboo uses an enum of Error conditions, provided by `at\peekaboo\MessageError`.
 These error cases are thrown as `MessageException`s.
 You can refer to the [at\exceptable](https://github.com/php-enspired/exceptable) package to understand more about how this works.*
 
