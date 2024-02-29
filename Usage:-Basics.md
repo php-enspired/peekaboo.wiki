@@ -104,6 +104,6 @@ echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"], "pt_PT", "spe
 Usage Without the `intl` Extension
 ==================================
 
-Peekaboo can still provide basic message interpolation if the `intl` extension is not available, with the limitation that formatting instructions and complex expressions are ignored. This can result in "ugly" messages if you're not careful about what formats are used. If you need these features, you should ensure that the `intl` extension is available.
+Peekaboo can still provide basic message interpolation if the `intl` extension is not available, with the limitation that formatting instructions and complex expressions are ignored. This can result in "ugly" messages if you're not careful about what formats and context values are used. If you need these features, you should ensure that the `intl` extension is available.
 
 A good compromise approach is to use ICU bundles when `intl` is available, and rely on defining fallback `MESSAGES` (with simpler formats) for when it is not - e.g., your `MESSAGES` should not include things like `{when, date, medium}` or `{count, plural, offset:1 ...}` or `{status, select, pending { ... } ...}` and so on. Peekaboo will try to "eat" these extra instructions, but this might not always work (and might not result in a sensible message even when it does).
