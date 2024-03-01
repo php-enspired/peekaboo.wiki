@@ -43,7 +43,6 @@ MessageRegistry::register(new ResourceBundle("en_US", "your/messages/"));
 echo (new Foo())->makeMessage("hello-world");
 // looks up format from the registry and presumably outputs something like "hello, world!"
 ```
-The use of consts is not required, but can clarify intent, help with static analysis, and reduce the chance of typos.
 
 adding default messages
 -----------------------
@@ -54,7 +53,6 @@ These are defined as a class const `MESSAGES`, which is expected to be an array 
 class Bar implements HasMessages {
   use MakesMessages;
 
-  public const MESSAGE_MY_OWN_MESSAGE = "my-own.message";
   public const MESSAGES = [
     "my-own" => [
       "message" => "well, hello there"
@@ -62,7 +60,7 @@ class Bar implements HasMessages {
   ];
 }
 
-echo (new Bar())->makeMessage(Bar::MY_OWN_MESSAGE);
+echo (new Bar())->makeMessage("my-own.message");
 // assuming `my-own.message` is not found in any registered bundle, outputs "well, hello there"
 ```
 
@@ -75,13 +73,12 @@ If you have the `intl` extension enabled, your messages can include `{tokens}` f
 class Baz implements HasMessages {
   use MakesMessages;
 
-  public const WELCOME = "welcome";
   public const MESSAGES = [
     "welcome" => "welcome to the {place}, we've got fun and games"
   ];
 }
 
-echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"]);
+echo (new Baz())->makeMessage("welcome", ["place" => "jungle"]);
 // outputs "welcome to the jungle, we've got fun and games"
 ```
 @see [ICU documentation](https://unicode-org.github.io/icu/userguide/format_parse/messages/) for more details and how to build more complex formats.
@@ -91,12 +88,12 @@ specifying locale and narrowing format lookups
 
 If you want to format a particular message using a local other than the registry's default locale, you can pass it along as the third argument to `makeMessage()`:
 ```php
-echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"], "pt_PT");
+echo (new Baz())->makeMessage("welcome", ["place" => "jungle"], "pt_PT");
 ```
 
 The fourth argument is the bundle group to restrict lookup to - e.g., if you've registered a particular bundle with a name and want to use those formats specifically. Peekaboo will still fall back on the default group if the message is not found.
 ```php
-echo (new Baz())->makeMessage(Baz::WELCOME, ["place" => "jungle"], "pt_PT", "special");
+echo (new Baz())->makeMessage("welcome", ["place" => "jungle"], "pt_PT", "special");
 ```
 
 Usage Without the `intl` Extension
