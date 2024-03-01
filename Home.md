@@ -18,8 +18,8 @@ installation
 
 Recommended installation method is via [Composer](https://getcomposer.org/): simply `composer require php-enspired/peekaboo`.
 
-examples
---------
+for starters
+------------
 
 ```php
 use at\peekaboo\ {
