@@ -37,12 +37,10 @@ use at\peekaboo\ {
 
 class Foo implements HasMessages {
   use MakesMessages;
-
-  public const HELLO_WORLD = "hello-world";
-  public const GOODBYE_SWEET_PRINCE = "goodbye.sweet-prince";
 }
 
-echo (new Foo())->makeMessage(Foo::HELLO_WORLD);
+MessageRegistry::register(new ResourceBundle("en_US", "your/messages/"));
+echo (new Foo())->makeMessage("hello-world");
 // looks up format from the registry and presumably outputs something like "hello, world!"
 ```
 The use of consts is not required, but can clarify intent, help with static analysis, and reduce the chance of typos.
